@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<!-- saved from url=(0076)file:///C:/Users/celon/Downloads/Navegador_SoftwareEducativo_sem_campos.html -->
+<html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navegador — Jogo Educativo</title>
+<style>
+:root{--sky:#aef8fb;--sky2:#d8ffff;--blue:#25b6e8;--deep:#143f67;--deep2:#0b2949;--gold:#efc05c;--gold2:#83531e;--paper:#fff3c4;--paper2:#f4d389;--ink:#123f5c;--bad:#c94b4b;--ok:#228b5e}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#5abdf5 0 12%,#22d4dc 12% 32%,#d8ffff 32%);font-family:Trebuchet MS,Verdana,sans-serif;color:var(--ink);padding:18px}.app{width:min(1180px,100%);min-height:720px;position:relative;overflow:hidden;border:4px solid white;border-radius:18px;box-shadow:0 20px 60px rgba(0,55,90,.22);background:linear-gradient(#93f3f7,#d8ffff 68%,#9af0f5)}.app:before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#49aaf4,#12d5dc);clip-path:polygon(0 0,100% 0,100% 78%,94% 86%,88% 78%,82% 86%,76% 78%,70% 86%,64% 78%,58% 86%,52% 78%,46% 86%,40% 78%,34% 86%,28% 78%,22% 86%,16% 78%,10% 86%,4% 78%,0 86%)}.city{position:absolute;left:0;right:0;bottom:0;height:70px;background:#079bd5;clip-path:polygon(0 45%,4% 45%,4% 28%,7% 28%,7% 58%,11% 58%,11% 22%,15% 22%,15% 58%,20% 58%,20% 36%,25% 36%,25% 58%,30% 58%,30% 24%,35% 24%,35% 58%,40% 58%,40% 34%,45% 34%,45% 58%,50% 58%,50% 20%,55% 20%,55% 58%,60% 58%,60% 36%,66% 36%,66% 58%,72% 58%,72% 24%,76% 24%,76% 58%,82% 58%,82% 38%,87% 38%,87% 58%,92% 58%,92% 28%,96% 28%,96% 58%,100% 58%,100% 100%,0 100%)}.screen{position:relative;z-index:2;display:none;min-height:720px;padding:26px 34px 92px}.screen.active{display:block}.nav{position:relative;z-index:3;display:flex;justify-content:center;gap:38px;padding-top:12px;color:rgba(255,255,255,.8);font-size:12px;text-transform:uppercase;letter-spacing:1px}.nav span.active{color:white;font-weight:900}h1{font-family:Impact,Arial Black,sans-serif;letter-spacing:3px;text-transform:uppercase;color:white;text-shadow:4px 4px 0 #177eaa;margin:18px 0 6px;font-size:clamp(54px,7vw,92px);line-height:.92}.sub{font-size:26px;font-weight:900;color:#197299;text-transform:uppercase;text-shadow:2px 2px 0 rgba(255,255,255,.75);margin:8px 0 22px}.center{text-align:center}.home-hero{display:grid;grid-template-columns:1fr .9fr;gap:28px;align-items:center;max-width:1040px;margin:42px auto 0}.home-copy{text-align:left}.home-copy .sub{margin-top:16px}.home-card{background:rgba(255,255,255,.64);border:3px solid rgba(255,255,255,.95);border-radius:22px;padding:20px;box-shadow:0 16px 34px rgba(0,70,110,.16)}.home-card h2{margin:0 0 10px;color:#12698e;font-size:26px}.home-card p{font-size:20px;line-height:1.5;margin:8px 0}.home-art{height:390px;position:relative;overflow:hidden;border-radius:24px;border:4px solid white;background:linear-gradient(#7eeaf2 0 38%,#a5f6fb 38% 60%,#1c9ed5 60%);box-shadow:0 16px 35px rgba(0,77,120,.2)}.home-art:before{content:"";position:absolute;left:0;right:0;bottom:0;height:125px;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.75),transparent 10%),radial-gradient(circle at 43% 45%,rgba(255,255,255,.65),transparent 12%),radial-gradient(circle at 76% 22%,rgba(255,255,255,.72),transparent 10%),linear-gradient(#45b9e8,#0b75b2)}.home-ship{position:absolute;left:88px;bottom:115px;width:135px;height:88px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.22))}.home-ship:before{content:"";position:absolute;bottom:0;width:135px;height:34px;background:#8d4b24;clip-path:polygon(0 30%,88% 0,100% 38%,90% 100%,8% 100%)}.home-ship:after{content:"";position:absolute;left:54px;bottom:28px;width:58px;height:58px;background:#fff4d2;clip-path:polygon(0 100%,48% 0,100% 100%);border-left:4px solid #68401e}.home-adam{position:absolute;right:34px;bottom:104px;width:130px;height:190px;background:linear-gradient(#b2c9dc,#5b83a8 62%,#2b526e);clip-path:polygon(22% 8%,35% 0,45% 8%,55% 2%,64% 10%,80% 8%,92% 25%,100% 100%,0 100%,6% 25%);border-radius:35%;opacity:.9}.home-stars{position:absolute;left:22px;top:20px;color:white;font-size:28px;text-shadow:0 3px 0 #1687b8;letter-spacing:8px}.mini-goals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mini-goal{background:rgba(255,255,255,.6);border:2px solid white;border-radius:14px;padding:11px;text-align:center;font-weight:900;color:#116181}.logo{margin:10px auto 10px;max-width:560px;background:linear-gradient(#58cfe9,#1689bb);border:12px solid #13719c;border-radius:34px;padding:34px;color:white;text-shadow:5px 5px 0 #16749c;font:900 clamp(58px,8vw,100px)/1 Impact,Arial Black,sans-serif;letter-spacing:3px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),0 16px 0 #0c557d}.btn{border:3px solid var(--gold2);box-shadow:0 0 0 3px var(--gold),0 8px 0 rgba(80,45,12,.25);background:linear-gradient(#fff0b8,#dc963c);color:#4c2a07;border-radius:12px;padding:13px 22px;font-size:21px;font-weight:900;cursor:pointer;min-width:170px}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn.secondary{background:linear-gradient(#f6ffff,#8bdde9);color:#115172}.btn.small{min-width:120px;font-size:17px;padding:9px 14px}.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.card{background:rgba(255,255,255,.58);border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 12px 28px rgba(0,60,90,.18);padding:22px}.map{
+    position:relative;
+    width:fit-content;
+    max-width:100%;
+    margin:0 auto;
+    border:5px solid var(--gold2);
+    border-radius:12px;
+    overflow:hidden;
+    background:#fff7d8;
+    line-height:0;
+    box-shadow:0 10px 24px rgba(80,45,12,.18);
+}
+.mapa-img{
+    display:block;
+    width:100%;
+    max-width:1000px;
+    height:auto;
+    object-fit:contain;
+    border-radius:7px;
+}
+.map-note{
+    max-width:1000px;
+    margin:16px auto 0;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:14px;
+    align-items:center;
+    background:rgba(255,255,255,.72);
+    border:3px solid rgba(255,255,255,.95);
+    border-left:8px solid var(--gold);
+    border-radius:16px;
+    padding:16px 18px;
+    box-shadow:0 10px 22px rgba(0,70,110,.12);
+}
+.map-note h2{
+    margin:0 0 6px;
+    color:#12698e;
+    font-size:25px;
+}
+.map-note p{
+    margin:0;
+    font-size:19px;
+    line-height:1.45;
+}
+.history-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    max-width:1000px;
+    margin:0 auto;
+}
+.history-card{
+    background:rgba(255,255,255,.68);
+    border:3px solid rgba(255,255,255,.95);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 12px 28px rgba(0,60,90,.14);
+}
+.history-card h2{
+    margin:0 0 10px;
+    color:#12698e;
+    font-size:26px;
+}
+.history-card p,.history-card li{
+    font-size:20px;
+    line-height:1.5;
+}
+.history-highlight{
+    max-width:1000px;
+    margin:18px auto 0;
+    background:linear-gradient(#fff8dd,#f2d58e);
+    border:4px solid var(--gold2);
+    box-shadow:0 0 0 4px var(--gold);
+    border-radius:16px;
+    padding:18px 22px;
+    color:#4a2c0d;
+    font-size:21px;
+    line-height:1.5;
+}.route{position:absolute;inset:0}.node{position:absolute;transform:translate(-50%,-50%);text-align:center;font-weight:900}.dot{width:22px;height:22px;margin:auto;border-radius:50%;background:#ffe082;border:4px solid #75501e}.tag{margin-top:4px;padding:5px 8px;background:#15476f;color:white;border:2px solid #f2c65a;border-radius:7px;font-size:14px}.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.badge{background:#0f416b;color:white;border:3px solid var(--gold);border-radius:8px;padding:8px 14px;font-weight:900;text-align:center;min-width:130px}.game{position:relative;height:560px;background:linear-gradient(#102b56,#224b78 55%,#0b294c);border:5px solid var(--gold2);border-radius:12px;overflow:hidden;cursor:pointer}.game.india{background:linear-gradient(#ffc36c,#ffd798 38%,#2374ab)}.game:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.20) 0 3px,transparent 3px 28px);opacity:.25;animation:rain 1s linear infinite}@keyframes rain{to{transform:translate(-18px,28px)}}.waves{position:absolute;left:0;right:0;bottom:0;height:135px;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.7),transparent 9%),radial-gradient(circle at 38% 45%,rgba(255,255,255,.6),transparent 10%),radial-gradient(circle at 68% 25%,rgba(255,255,255,.65),transparent 9%),linear-gradient(#3faee2,#095c99)}.ship{position:absolute;left:110px;top:260px;width:76px;height:54px;filter:drop-shadow(0 8px 7px rgba(0,0,0,.3));z-index:5}.ship:before{content:"";position:absolute;bottom:0;width:76px;height:22px;background:#8d4b24;clip-path:polygon(0 30%,90% 0,100% 40%,90% 100%,8% 100%)}.ship:after{content:"";position:absolute;left:30px;bottom:17px;width:36px;height:34px;background:#fff3cf;clip-path:polygon(0 100%,45% 0,100% 100%);border-left:3px solid #68401e}.adam{position:absolute;right:30px;bottom:122px;width:190px;height:275px;background:linear-gradient(#9eb8d0,#456b91 60%,#244058);clip-path:polygon(22% 8%,35% 0,45% 8%,55% 2%,64% 10%,80% 8%,92% 25%,100% 100%,0 100%,6% 25%);border-radius:35%;filter:drop-shadow(0 10px 15px rgba(0,0,0,.25))}.adam:after{content:"";position:absolute;left:-120px;top:90px;width:170px;height:90px;background:radial-gradient(circle at 90% 50%,rgba(255,255,255,.9),transparent 60%);border-radius:50%;box-shadow:-35px 0 0 rgba(255,255,255,.45),-75px 4px 0 rgba(255,255,255,.3)}.palace{position:absolute;right:0;bottom:115px;width:310px;height:210px;background:linear-gradient(#d6a45b,#7d552e 65%,#3c2a1f);clip-path:polygon(0 100%,0 74%,10% 63%,15% 64%,18% 54%,22% 64%,30% 62%,34% 44%,40% 64%,48% 60%,56% 48%,66% 64%,74% 60%,80% 38%,90% 62%,100% 58%,100% 100%)}.ob{position:absolute;width:42px;background:linear-gradient(#e7fbff,#71bfdd,#146aa2);clip-path:polygon(50% 0,70% 15%,58% 32%,78% 52%,56% 68%,72% 100%,28% 100%,44% 68%,22% 52%,42% 32%,30% 15%);z-index:4}.ob.top{top:-4px}.ob.bottom{bottom:0}.tip{position:absolute;left:18px;bottom:150px;background:rgba(255,255,255,.86);border:3px solid #0d6389;border-radius:8px;padding:10px;font-weight:900;z-index:7}.paper{max-width:720px;margin:10px auto;background:linear-gradient(var(--paper),var(--paper2));border:4px solid var(--gold2);box-shadow:0 0 0 4px var(--gold);border-radius:12px;color:#4a2c0d;padding:24px}.question{font-size:30px;font-weight:900;text-align:center;margin:12px 0 18px}.answers{display:grid;gap:12px}.answer{text-align:left;width:100%;font-size:21px}.answer.selected{outline:4px solid #25add5}.feedback{min-height:42px;text-align:center;font-weight:900;font-size:20px;margin-top:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.modal{position:fixed;inset:0;background:rgba(6,31,52,.45);display:none;align-items:center;justify-content:center;z-index:20}.modal.show{display:flex}.modal-card{width:min(460px,90%);background:linear-gradient(#fff8dd,#f2d58e);border:5px solid var(--gold2);box-shadow:0 0 0 4px var(--gold);border-radius:16px;text-align:center;padding:26px;color:#4a2c0d}.final{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.stat{display:flex;justify-content:space-between;border-bottom:2px dashed rgba(17,64,95,.25);font-size:25px;line-height:1.9}.learn{background:rgba(255,255,255,.65);border-left:6px solid #1783b2;padding:12px;border-radius:8px;margin-top:12px}.footer{position:absolute;left:28px;bottom:18px;color:#19739b;font-size:12px;font-weight:900;text-transform:uppercase}.authors{position:absolute;right:28px;bottom:18px;color:#19739b;font-size:12px;font-weight:900;text-transform:uppercase}
+
+.learning-strip{
+    max-width:1000px;
+    margin:18px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.learning-chip{
+    background:rgba(255,255,255,.68);
+    border:3px solid rgba(255,255,255,.95);
+    border-radius:16px;
+    padding:14px;
+    box-shadow:0 10px 22px rgba(0,70,110,.12);
+    font-size:18px;
+    line-height:1.35;
+}
+.learning-chip b{
+    display:block;
+    color:#12698e;
+    font-size:20px;
+    margin-bottom:4px;
+}
+.fact-grid{
+    max-width:860px;
+    margin:18px 0 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.fact{
+    background:rgba(255,255,255,.64);
+    border:2px solid rgba(255,255,255,.95);
+    border-radius:14px;
+    padding:12px;
+    font-size:18px;
+    line-height:1.35;
+}
+.quiz-help{
+    max-width:720px;
+    margin:0 auto 14px;
+    background:rgba(255,255,255,.72);
+    border:3px solid rgba(255,255,255,.95);
+    border-left:8px solid var(--blue);
+    border-radius:16px;
+    padding:14px 18px;
+    font-size:18px;
+    line-height:1.45;
+}
+.quiz-help b{
+    color:#12698e;
+}
+.timeline{
+    max-width:1000px;
+    margin:20px auto 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+.timeline-step{
+    background:linear-gradient(#fff8dd,#f2d58e);
+    border:3px solid var(--gold2);
+    border-radius:16px;
+    padding:14px;
+    color:#4a2c0d;
+    box-shadow:0 8px 18px rgba(80,45,12,.14);
+}
+.timeline-step b{
+    display:block;
+    font-size:20px;
+    margin-bottom:5px;
+}
+.term-grid{
+    max-width:1000px;
+    margin:18px auto 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+.term-card{
+    background:rgba(255,255,255,.68);
+    border:3px solid rgba(255,255,255,.95);
+    border-radius:16px;
+    padding:14px;
+    font-size:18px;
+    line-height:1.35;
+}
+.term-card b{
+    display:block;
+    color:#12698e;
+    font-size:20px;
+    margin-bottom:4px;
+}
+.ending-lessons{
+    margin-top:18px;
+    display:grid;
+    gap:10px;
+}
+.ending-lessons div{
+    background:rgba(255,255,255,.62);
+    border:2px solid rgba(255,255,255,.95);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:19px;
+    line-height:1.35;
+}
+
+.route-mini-game{
+    max-width:1000px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr .9fr;
+    gap:18px;
+    align-items:start;
+}
+.route-board,.route-help{
+    background:rgba(255,255,255,.68);
+    border:3px solid rgba(255,255,255,.95);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 12px 28px rgba(0,60,90,.14);
+}
+.route-board h2,.route-help h2{
+    margin:0 0 10px;
+    color:#12698e;
+    font-size:26px;
+}
+.route-board p,.route-help p,.route-help li{
+    font-size:19px;
+    line-height:1.45;
+}
+.route-cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:14px;
+}
+.route-card{
+    border:3px solid var(--gold2);
+    box-shadow:0 0 0 3px var(--gold),0 6px 0 rgba(80,45,12,.18);
+    background:linear-gradient(#fff8dd,#f2d58e);
+    border-radius:14px;
+    padding:14px;
+    cursor:pointer;
+    font-weight:900;
+    color:#4a2c0d;
+    text-align:left;
+    min-height:84px;
+    transition:transform .12s ease,filter .12s ease;
+}
+.route-card:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.route-card span{display:block;font-size:14px;color:#12698e;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.route-card.done{opacity:.55;transform:none;filter:grayscale(.15);cursor:default}
+.route-progress{
+    margin-top:16px;
+    background:rgba(255,255,255,.72);
+    border-left:8px solid var(--gold);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:19px;
+    line-height:1.45;
+}
+.route-feedback{
+    min-height:64px;
+    margin-top:14px;
+    font-size:20px;
+    font-weight:900;
+    line-height:1.4;
+}
+.route-path{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+.route-step{
+    background:#0f416b;
+    color:white;
+    border:2px solid var(--gold);
+    border-radius:999px;
+    padding:7px 10px;
+    font-size:15px;
+    font-weight:900;
+}
+@media(max-width:850px){
+    .learning-strip,.fact-grid,.history-grid,.timeline,.term-grid,.route-mini-game,.route-cards{grid-template-columns:1fr}
+    .map-note{grid-template-columns:1fr}
+}
+
+
+.css-route-game{
+    max-width:1000px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+}
+.css-route-intro{
+    background:rgba(255,255,255,.72);
+    border:3px solid rgba(255,255,255,.95);
+    border-left:8px solid var(--gold);
+    border-radius:16px;
+    padding:18px 20px;
+    box-shadow:0 10px 22px rgba(0,70,110,.12);
+    font-size:20px;
+    line-height:1.45;
+}
+.css-route-board{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+.css-route-question{
+    background:linear-gradient(#fff8dd,#f2d58e);
+    border:4px solid var(--gold2);
+    box-shadow:0 0 0 4px var(--gold),0 10px 20px rgba(80,45,12,.12);
+    border-radius:16px;
+    padding:18px;
+    color:#4a2c0d;
+}
+.css-route-question h2{
+    margin:0 0 8px;
+    color:#12698e;
+    font-size:24px;
+}
+.css-route-question p{
+    margin:0 0 12px;
+    font-size:19px;
+    line-height:1.4;
+}
+.css-route-options{
+    display:grid;
+    gap:10px;
+}
+.css-route-options input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+.css-route-options label{
+    display:block;
+    padding:12px 14px;
+    border:3px solid rgba(18,105,142,.35);
+    border-radius:12px;
+    background:rgba(255,255,255,.64);
+    font-weight:900;
+    cursor:pointer;
+    transition:transform .12s ease,filter .12s ease,border-color .12s ease;
+}
+.css-route-options label:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.04);
+}
+.css-feedback{
+    display:none;
+    margin-top:10px;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:18px;
+    line-height:1.35;
+    font-weight:900;
+}
+.css-route-options input.correct:checked + label{
+    border-color:var(--ok);
+    background:rgba(204,255,220,.78);
+}
+.css-route-options input.wrong:checked + label{
+    border-color:var(--bad);
+    background:rgba(255,220,220,.78);
+}
+.css-route-options input.correct:checked + label + .css-feedback.correct-msg{
+    display:block;
+    background:rgba(204,255,220,.78);
+    color:#155b3d;
+}
+.css-route-options input.wrong:checked + label + .css-feedback.wrong-msg{
+    display:block;
+    background:rgba(255,220,220,.78);
+    color:#8a2626;
+}
+.css-route-summary{
+    background:rgba(255,255,255,.72);
+    border:3px solid rgba(255,255,255,.95);
+    border-radius:16px;
+    padding:16px 18px;
+    font-size:19px;
+    line-height:1.45;
+}
+@media(max-width:850px){.css-route-board{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<main class="app"><div class="nav" id="nav"><span class="">Jogo</span><span class="">História</span><span class="active">Missão</span><span class="">Quiz</span></div><div class="city"></div>
+<section id="menu" class="screen center" data-nav="Jogo">
+  <div class="home-hero">
+    <div class="home-copy">
+      <div class="logo">NAVEGADOR</div>
+      <p class="sub">jogo educativo sobre <em>Os Lusíadas</em></p>
+      <div class="home-card">
+        <h2>Preparado para uma aventura?</h2>
+        <p>Conduz a tua nau pelos mares, enfrenta tempestades e descobre a aventura de Vasco da Gama até à Índia.</p>
+        <div class="mini-goals"></div><div class="row"><button class="btn" onclick="show(&#39;intro&#39;)">Jogar</button><button class="btn secondary" onclick="show(&#39;rules&#39;)">Instruções</button><button class="btn secondary" onclick="show(&#39;routeGame&#39;)">Missão</button></div>
+      </div>
+    </div>
+    <div class="home-art" aria-label="Ilustração da nau no mar">
+      <div class="home-stars">✦ ✦ ✦</div>
+      <div class="home-ship"></div>
+      <div class="home-adam"></div>
+    </div>
+  </div>
+</section>
+
+<section id="intro" class="screen" data-nav="Jogo"><h1>Contexto</h1><p class="sub">descobre a epopeia dos mares</p><div class="card" style="max-width:860px;font-size:23px;line-height:1.55"><p><b>Imagina que és um jovem navegador português.</b> À tua frente está o oceano: ondas gigantes, ventos fortes, monstros lendários e uma missão quase impossível — chegar à Índia.</p><p>Em <em>Os Lusíadas</em>, Luís de Camões conta a viagem de Vasco da Gama e celebra a coragem, os perigos e as descobertas dos navegadores portugueses.</p><p>Neste jogo, vais conduzir a tua nau por quatro etapas, fugir aos icebergs e responder a duas perguntas por etapa para provares que conheces a aventura.</p><div class="learn"><b>Objetivo:</b> aprender História e Literatura de forma divertida, explorando a viagem, as personagens e os símbolos da obra.</div>
+<div class="fact-grid">
+  <div class="fact"><b>O que vais seguir?</b><br>A rota da armada portuguesa até à Índia.</div>
+  <div class="fact"><b>O que vais enfrentar?</b><br>Perigos do mar, obstáculos e o Adamastor.</div>
+  <div class="fact"><b>O que vais provar?</b><br>Que compreendes a aventura e os seus símbolos.</div>
+</div><br><div class="row"><button class="btn" onclick="show(&#39;map&#39;)">Ver mapa da viagem</button><button class="btn secondary" onclick="show(&#39;rules&#39;)">Ler instruções</button></div></div></section>
+<section id="rules" class="screen" data-nav="Jogo"><h1>Jogo</h1><p class="sub">instruções</p><div class="card" style="max-width:800px"><ul style="font-size:22px;line-height:1.7"><li>Clica no ecrã ou pressiona <b>Espaço</b> para fazer a nau subir.</li><li>Evita os icebergs que descem do topo e sobem do mar.</li><li>Cada iceberg ultrapassado aumenta o score.</li><li>No fim de cada fase, responde a duas perguntas antes de jogar cada fase.</li><li>Se colidires, repetes a fase.</li><li>Lê o feedback das perguntas: ele explica a resposta e ajuda-te a melhorar.</li></ul><div class="learn" style="font-size:20px;line-height:1.45"><b>Dica:</b> não basta decorar respostas. Tenta perceber a ligação entre a viagem histórica de Vasco da Gama e a forma como Camões a transformou numa aventura épica.</div><br><div class="row"><button class="btn" onclick="show(&#39;map&#39;)">Jogar</button><button class="btn secondary" onclick="show(&#39;intro&#39;)">Voltar</button></div></div></section>
+<section id="map" class="screen" data-nav="Jogo">
+
+    <h1>Viagem</h1>
+
+    <p class="sub">
+        segue a rota até à Índia
+    </p>
+
+    <div class="map">
+        <img src="mapa_navegador.png" class="mapa-img" alt="Mapa da rota marítima até à Índia">
+    </div>
+
+    <div class="map-note">
+        <div>
+            <h2>A missão de Vasco da Gama</h2>
+            <p>Segue a rota do navegador português que comandou a viagem marítima até à Índia. Cada etapa aproxima-te do objetivo final: partir de Portugal, atravessar o Atlântico, contornar o Cabo da Boa Esperança e chegar à terra das especiarias. Observa o mapa antes de jogar: ele ajuda-te a perceber a sequência da viagem.</p>
+        </div>
+        <button class="btn secondary" onclick="show(&#39;historia&#39;)">Conhecer a história</button><button class="btn" onclick="show(&#39;routeGame&#39;)">Desafio da rota</button>
+    </div>
+
+    <div class="learning-strip">
+        <div class="learning-chip"><b>Partida</b>Portugal procura uma ligação marítima ao comércio do Oriente.</div>
+        <div class="learning-chip"><b>Cabo</b>O Cabo da Boa Esperança representa a passagem difícil entre oceanos.</div>
+        <div class="learning-chip"><b>Índia</b>A chegada simboliza o cumprimento da missão da armada.</div>
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <button class="btn secondary" onclick="show(&#39;intro&#39;)">
+            Voltar
+        </button>
+
+        <button class="btn" onclick="resetRun();startPhaseQuiz()">
+            Iniciar viagem
+        </button>
+
+    </div>
+
+</section>
+
+<section id="historia" class="screen" data-nav="História">
+    <h1>Vasco da Gama</h1>
+    <p class="sub">a história por trás da viagem</p>
+
+    <div class="history-grid">
+        <div class="history-card">
+            <h2>Quem foi?</h2>
+            <p>Vasco da Gama foi o navegador português que liderou a armada responsável por chegar à Índia por mar. A sua viagem tornou-se uma das grandes referências dos Descobrimentos Portugueses.</p>
+        </div>
+
+        <div class="history-card">
+            <h2>Qual era a missão?</h2>
+            <p>O objetivo era encontrar um caminho marítimo para a Índia, onde existiam especiarias e produtos muito valiosos. Para isso, a armada teve de contornar África e enfrentar o desconhecido.</p>
+        </div>
+
+        <div class="history-card">
+            <h2>O maior desafio</h2>
+            <p>Durante a viagem, os marinheiros enfrentaram tempestades, medo, fome, doenças e zonas marítimas perigosas. No jogo, esses obstáculos aparecem como desafios que o jogador precisa de ultrapassar.</p>
+        </div>
+
+        <div class="history-card">
+            <h2>Ligação a <em>Os Lusíadas</em></h2>
+            <p>Luís de Camões transformou esta viagem numa epopeia. A obra apresenta coragem, aventura, perigos do mar e figuras simbólicas como o Adamastor.</p>
+        </div>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-step"><b>1. Preparação</b>A armada parte com uma missão: encontrar uma rota marítima para o Oriente.</div>
+        <div class="timeline-step"><b>2. Travessia</b>Os marinheiros enfrentam longos dias no mar, incerteza e condições difíceis.</div>
+        <div class="timeline-step"><b>3. Cabo</b>O ponto mais simbólico da viagem mostra o medo do desconhecido e a força da natureza.</div>
+        <div class="timeline-step"><b>4. Chegada</b>A chegada à Índia representa o sucesso da navegação e da expansão marítima portuguesa.</div>
+    </div>
+
+    <div class="term-grid">
+        <div class="term-card"><b>Epopeia</b>Texto que celebra feitos grandiosos de um povo ou herói.</div>
+        <div class="term-card"><b>Adamastor</b>Figura simbólica dos perigos do mar e do medo dos navegadores.</div>
+        <div class="term-card"><b>Especiarias</b>Produtos valiosos que motivavam o comércio com o Oriente.</div>
+        <div class="term-card"><b>Rota marítima</b>Caminho feito por mar para ligar Portugal à Índia.</div>
+    </div>
+
+    <div class="history-highlight">
+        <b>Curiosidade:</b> no jogo, tu assumes o papel de navegador. Tal como Vasco da Gama, tens de seguir a rota, resistir aos perigos e provar que estás preparado para chegar à Índia.
+    </div>
+
+    <br>
+
+    <div class="row">
+        <button class="btn secondary" onclick="show(&#39;map&#39;)">Voltar ao mapa</button>
+        <button class="btn" onclick="resetRun();startPhaseQuiz()">Começar viagem</button>
+    </div>
+</section>
+
+<section id="routeGame" class="screen active" data-nav="Missão">
+    <h1>Desafio<br>da Rota</h1>
+    <p class="sub"></p>
+
+    <div class="css-route-game">
+        <div class="css-route-intro">
+            <b>Missão:</b> reconstrói mentalmente a viagem de Vasco da Gama. Escolhe a resposta certa em cada etapa. 
+        </div>
+
+        <div class="css-route-board">
+            <div class="css-route-question">
+                <h2>1. Onde começa a viagem?</h2>
+                <p>A armada inicia a missão antes de atravessar o Atlântico.</p>
+                <div class="css-route-options">
+                    <input class="wrong" type="radio" id="q1a" name="rota1"><label for="q1a">Índia</label><div class="css-feedback wrong-msg">Ainda não. A Índia é o destino final, não o ponto de partida.</div>
+                    <input class="correct" type="radio" id="q1b" name="rota1"><label for="q1b">Lisboa / Portugal</label><div class="css-feedback correct-msg">Correto. A aventura começa em Portugal, com a partida da armada.</div>
+                    <input class="wrong" type="radio" id="q1c" name="rota1"><label for="q1c">Cabo da Boa Esperança</label><div class="css-feedback wrong-msg">Ainda não. O Cabo surge mais tarde, depois da travessia.</div>
+                </div>
+            </div>
+
+            <div class="css-route-question">
+                <h2>2. O que acontece durante a travessia?</h2>
+                <p>Esta etapa representa a incerteza do mar e a resistência dos navegadores.</p>
+                <div class="css-route-options">
+                    <input class="correct" type="radio" id="q2a" name="rota2"><label for="q2a">A armada enfrenta o oceano, ventos e perigos</label><div class="css-feedback correct-msg">Correto. A travessia mostra o esforço físico e psicológico dos marinheiros.</div>
+                    <input class="wrong" type="radio" id="q2b" name="rota2"><label for="q2b">A armada já chegou ao destino final</label><div class="css-feedback wrong-msg">Ainda não. Antes da Índia, a viagem passa por vários desafios.</div>
+                    <input class="wrong" type="radio" id="q2c" name="rota2"><label for="q2c">A viagem termina em Lisboa</label><div class="css-feedback wrong-msg">Não. Lisboa é o ponto de partida da missão.</div>
+                </div>
+            </div>
+
+            <div class="css-route-question">
+                <h2>3. Porque é importante o Cabo?</h2>
+                <p>Na leitura da viagem, este momento liga História e Literatura.</p>
+                <div class="css-route-options">
+                    <input class="wrong" type="radio" id="q3a" name="rota3"><label for="q3a">Porque é o local onde a viagem começa</label><div class="css-feedback wrong-msg">Não. O Cabo é uma etapa difícil no percurso, não o início.</div>
+                    <input class="correct" type="radio" id="q3b" name="rota3"><label for="q3b">Porque simboliza perigos, tempestades e medo do desconhecido</label><div class="css-feedback correct-msg">Correto. O Cabo liga-se ao Adamastor e aos obstáculos do mar desconhecido.</div>
+                    <input class="wrong" type="radio" id="q3c" name="rota3"><label for="q3c">Porque representa apenas uma festa dos marinheiros</label><div class="css-feedback wrong-msg">Não. O Cabo é apresentado como um momento de tensão e perigo.</div>
+                </div>
+            </div>
+
+            <div class="css-route-question">
+                <h2>4. O que significa chegar à Índia?</h2>
+                <p>Esta etapa fecha a missão da armada portuguesa.</p>
+                <div class="css-route-options">
+                    <input class="wrong" type="radio" id="q4a" name="rota4"><label for="q4a">Que a armada desistiu da missão</label><div class="css-feedback wrong-msg">Não. A chegada mostra que a missão foi cumprida.</div>
+                    <input class="wrong" type="radio" id="q4b" name="rota4"><label for="q4b">Que Adamastor venceu os navegadores</label><div class="css-feedback wrong-msg">Não. Apesar dos perigos, a armada consegue continuar.</div>
+                    <input class="correct" type="radio" id="q4c" name="rota4"><label for="q4c">Que o caminho marítimo foi alcançado</label><div class="css-feedback correct-msg">Correto. A chegada à Índia representa o sucesso da rota marítima e da missão histórica.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="css-route-summary">
+            <b>Sequência correta:</b> Lisboa / Portugal → Travessia Atlântica → Cabo da Boa Esperança → Índia. Este  ajuda-te a fixar a rota antes de voltares ao jogo principal.
+        </div>
+
+        <div class="row">
+            <button class="btn secondary" onclick="show(&#39;map&#39;)">Voltar ao mapa</button>
+            <button class="btn" onclick="resetRun();startPhaseQuiz()">Começar viagem</button>
+        </div>
+    </div>
+</section>
+
+<section id="game" class="screen" data-nav="Jogo"><div class="hud"><button class="btn small secondary" id="backGameBtn">Voltar</button><div class="badge">Navegador</div><div class="badge" id="phaseHud">Fase 3 | Cabo da Boa Esperança</div><div class="badge" id="scoreHud">Pontuação 16</div><button class="btn small secondary" id="pauseBtn">Pausa</button></div><div id="gameArea" class="game "><div id="decor"><div class="adam"></div></div><div class="waves"></div><div id="ship" class="ship" style="top: 420px; transform: rotate(24deg);"></div><div id="obs"></div><div class="tip">Clica para mover a nau</div></div></section>
+<section id="quiz" class="screen" data-nav="Quiz"><h1>Quiz</h1><p class="sub" id="quizPhase">Fase 2 | Travessia</p><div class="paper"><div class="question" id="question">No meio do oceano, qual é a grande missão desta aventura?</div><div class="answers" id="answers"><button class="btn secondary answer selected">A) Encontrar o caminho marítimo para a Índia</button><button class="btn secondary answer">B) Construir um castelo em Lisboa</button><button class="btn secondary answer">C) Descobrir uma ilha mágica no Atlântico</button><button class="btn secondary answer">D) Procurar tesouros no fundo do mar</button></div><div class="feedback ok" id="feedback">Resposta correta. Correto. A viagem mostra a procura do caminho marítimo para a Índia e os desafios da navegação.</div><div class="row"><button class="btn secondary" onclick="openQuiz()">Rever pergunta</button><button class="btn" id="confirmBtn">Confirmar</button></div></div></section>
+<section id="ending" class="screen" data-nav="Conclusão"><h1>Viagem<br>Concluída</h1><div class="final"><div class="card"><h2>Parabéns, Navegador</h2><p style="font-size:22px;line-height:1.55">Completaste as quatro fases do jogo: Início, Travessia, Cabo da Boa Esperança e Índia.</p><div class="learn">A viagem termina com a tua pontuação final, as perguntas resolvidas e uma pergunta final sobre História e Literatura.</div><div id="storyEnding" class="learn" style="margin-top:18px;font-size:20px;line-height:1.5;"><h2>O teu final aparecerá aqui.</h2><p>Responde à pergunta final para descobrir a conclusão da tua viagem.</p></div>
+<div class="ending-lessons">
+    <div><b>História:</b> a viagem mostra a importância da rota marítima para a Índia.</div>
+    <div><b>Literatura:</b> Camões transforma a viagem numa epopeia com símbolos e desafios.</div>
+    <div><b>Interpretação:</b> compreender Adamastor ajuda a perceber o medo do desconhecido.</div>
+</div></div><div class="paper"><div class="stat"><span>Pontuação Final</span><b id="finalScore">0</b></div><div class="stat"><span>Fases concluídas</span><b>4 / 4</b></div><div class="stat"><span>Perguntas corretas</span><b id="finalQuiz">0 / 9</b></div><div class="stat"><span>Resposta final</span><b id="finalChoice">—</b></div><br><div class="row"><button class="btn" onclick="resetRun();show(&#39;map&#39;)">Jogar novamente</button><button class="btn secondary" onclick="show(&#39;menu&#39;)">Voltar ao menu</button></div></div></div></section>
+<div class="footer">Jogo educativo — Navegador</div><div class="authors">Ana Celonenco e Davi Furtado</div></main>
+<div class="modal" id="modal"><div class="modal-card"><h2 id="modalTitle">Colisão! A tua nau afundou!</h2><p id="modalText">A nau bateu num iceberg. Repete esta fase.</p><button class="btn" onclick="closeModal();setupPhase()">Repetir fase</button></div></div>
+<script>
+const screens=[...document.querySelectorAll('.screen')], nav=[...document.querySelectorAll('#nav span')];function show(id){screens.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');let n=document.getElementById(id).dataset.nav;nav.forEach(x=>x.classList.toggle('active',x.textContent==n));}
+const phases=[
+{
+title:'Fase 1 | Partida',
+short:'Partida',
+target:5,
+decor:'',
+qs:[
+{q:'Antes da aventura, quem comanda a armada portuguesa na viagem narrada em Os Lusíadas?',a:['Pedro Álvares Cabral','Vasco da Gama','Fernão de Magalhães','Bartolomeu Dias'],c:1,learn:'Muito bem. Vasco da Gama é o navegador que lidera a armada portuguesa rumo à Índia.'},
+{q:'Porque é que esta partida é importante para a História portuguesa?',a:['Porque inicia uma viagem para conquistar Roma','Porque procura abrir uma rota marítima para o Oriente','Porque termina a expansão marítima portuguesa','Porque marca a descoberta da América'],c:1,learn:'Correto. A partida representa o início da procura de uma rota marítima para o comércio com o Oriente.'}
+]
+},
+{
+title:'Fase 2 | Travessia',
+short:'Travessia',
+target:6,
+decor:'',
+qs:[
+{q:'Na viagem, o mar funciona sobretudo como:',a:['decoração sem valor narrativo','pausa entre dois acontecimentos','prova da coragem e resistência dos navegadores','lugar seguro e previsível'],c:2,learn:'Correto. O mar é um espaço de prova, perigo e superação.'},
+{q:'A travessia valoriza mais que característica dos portugueses?',a:['desejo de evitar o risco','indiferença perante a missão','abandono da viagem','perseverança perante o desconhecido'],c:3,learn:'Exato. A travessia destaca a perseverança e a capacidade de enfrentar o desconhecido.'}
+]
+},
+{
+title:'Fase 3 | Cabo da Boa Esperança',
+short:'Cabo',
+target:7,
+decor:'adam',
+qs:[
+{q:'Adamastor é sobretudo uma figura de:',a:['celebração tranquila da chegada','oposição simbólica à expansão marítima','humor e diversão popular','proteção dos navegadores'],c:1,learn:'Correto. Adamastor representa uma força simbólica de oposição, medo e limite.'},
+{q:'No episódio do Cabo, o medo dos navegadores revela:',a:['a ausência de perigo na viagem','o fim imediato da missão portuguesa','a tensão entre ambição humana e forças naturais','a vitória do monstro sobre a armada'],c:2,learn:'Muito bem. O episódio mostra o confronto entre a ambição humana e a força ameaçadora da natureza.'}
+]
+},
+{
+title:'Fase 4 | Chegada à Índia',
+short:'Índia',
+target:8,
+decor:'india',
+qs:[
+{q:'A chegada à Índia representa principalmente:',a:['desistência da armada portuguesa','regresso sem consequências históricas','derrota perante o desconhecido','cumprimento da missão e abertura da rota'],c:3,learn:'Correto. A chegada confirma o cumprimento da missão e a abertura da rota marítima.'},
+{q:'Em Os Lusíadas, a viagem de Vasco da Gama serve para:',a:['contar apenas uma aventura individual','criticar toda a navegação portuguesa','exaltar feitos coletivos dos portugueses','ignorar a História de Portugal'],c:2,learn:'Exato. A obra transforma a viagem num símbolo dos feitos coletivos do povo português.'}
+]
+},
+{
+title:'Pergunta Final | Literatura e História',
+short:'Final',
+target:0,
+decor:'india',
+q:'Adamastor deve ser lido apenas como uma personagem fantástica, sem ligação aos medos reais da navegação?',
+a:['Sim','Não'],
+c:null,
+learn:'A tua resposta vai criar um final diferente e mostrar como interpretaste a obra.'
+}
+];let st={phase:0,score:0,correct:0,storyChoice:null,quizInPhase:0,y:260,v:0,playing:false,wait:true,obs:[],spawn:0,last:0,phaseScore:0,paused:false,sel:null,raf:null};const gameArea=document.getElementById('gameArea'),ship=document.getElementById('ship'),obsLayer=document.getElementById('obs'),decor=document.getElementById('decor'),phaseHud=document.getElementById('phaseHud'),scoreHud=document.getElementById('scoreHud');
+function resetRun(){st.phase=0;st.score=0;st.correct=0;st.storyChoice=null;st.quizInPhase=0;}function setupPhase(){let p=phases[st.phase];st.y=260;st.v=0;st.playing=true;st.wait=true;st.obs=[];st.spawn=0;st.last=0;st.phaseScore=0;st.paused=false;obsLayer.innerHTML='';decor.innerHTML=p.decor=='adam'?'<div class="adam"></div>':p.decor=='india'?'<div class="palace"></div>':'';gameArea.className='game '+(p.decor=='india'?'india':'');phaseHud.textContent=p.title;scoreHud.textContent='Pontuação '+String(st.score).padStart(2,'0');document.getElementById('pauseBtn').textContent='Pausa';show('game');cancelAnimationFrame(st.raf);st.raf=requestAnimationFrame(loop);}function spawn(){let h=gameArea.clientHeight,gap=210,min=115,max=h-300,top=Math.floor(Math.random()*(max-min)+min),bottom=h-top-gap,x=gameArea.clientWidth+20;let t=document.createElement('div'),b=document.createElement('div');t.className='ob top';b.className='ob bottom';t.style.height=top+'px';b.style.height=bottom+'px';t.style.left=b.style.left=x+'px';obsLayer.append(t,b);st.obs.push({x,w:42,top,bottom,pass:false,t,b});}
+function loop(ts){if(!st.playing)return;if(!st.last)st.last=ts;let d=Math.min(32,ts-st.last);st.last=ts;if(!st.paused){if(!st.wait)st.v+=.28;else st.v=0;st.y+=st.v;if(st.y<40){st.y=40;st.v=0}if(st.y>gameArea.clientHeight-120){fail();return}ship.style.top=st.y+'px';ship.style.transform=`rotate(${Math.max(-18,Math.min(24,st.v*3))}deg)`;st.spawn+=d;if(!st.wait&&st.spawn>1800){spawn();st.spawn=0}let sr={x:122,y:st.y-18,w:52,h:36},p=phases[st.phase];for(let o of st.obs){o.x-=3.2;o.t.style.left=o.b.style.left=o.x+'px';if(!o.pass&&o.x+o.w<sr.x){o.pass=true;st.score++;st.phaseScore++;scoreHud.textContent='Pontuação '+String(st.score).padStart(2,'0');if(st.phaseScore>=p.target){complete();return}}let ox=o.x+6,ow=o.w-12,topHit=o.top-12,bottomHit=gameArea.clientHeight-o.bottom+12;let hit=sr.x+sr.w>ox&&sr.x<ox+ow&&(sr.y<topHit||sr.y+sr.h>bottomHit);if(hit){fail();return}}st.obs=st.obs.filter(o=>{if(o.x+o.w<-80){o.t.remove();o.b.remove();return false}return true})}st.raf=requestAnimationFrame(loop)}
+function fail(){
+st.playing=false;
+cancelAnimationFrame(st.raf);
+
+/* Retira os pontos feitos apenas nesta ronda/fase perdida */
+st.score=Math.max(0,st.score-st.phaseScore);
+st.phaseScore=0;
+scoreHud.textContent='Pontuação '+String(st.score).padStart(2,'0');
+
+document.getElementById('modalTitle').textContent='Colisão';
+document.getElementById('modalText').textContent='A nau bateu num obstáculo. Repete esta fase.';
+document.getElementById('modal').classList.add('show')
+}function closeModal(){document.getElementById('modal').classList.remove('show')}function complete(){st.playing=false;cancelAnimationFrame(st.raf);if(st.phase<3){st.phase++;startPhaseQuiz()}else{st.phase++;openQuiz()}}
+function startPhaseQuiz(){st.quizInPhase=0;openQuiz()}
+function openQuiz(){let p=phases[st.phase];let q=p.qs?p.qs[st.quizInPhase]:p;st.sel=null;let total=p.qs?p.qs.length:1;let current=p.qs?st.quizInPhase+1:1;document.getElementById('quizPhase').textContent=p.qs?p.title+' | Pergunta '+current+' / '+total:p.title;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='feedback';let ans=document.getElementById('answers');ans.innerHTML='';q.a.forEach((x,i)=>{let btn=document.createElement('button');btn.className='btn secondary answer';btn.textContent=String.fromCharCode(65+i)+') '+x;btn.onclick=()=>{st.sel=i;document.querySelectorAll('.answer').forEach(a=>a.classList.remove('selected'));btn.classList.add('selected')};ans.appendChild(btn)});show('quiz')}
+document.getElementById('confirmBtn').onclick=()=>{let p=phases[st.phase],q=p.qs?p.qs[st.quizInPhase]:p,f=document.getElementById('feedback');if(st.sel===null){f.textContent='Seleciona uma resposta.';return}if(q.c===null){st.storyChoice=st.sel;f.className=st.storyChoice===1?'feedback ok':'feedback bad';f.innerHTML=st.storyChoice===1?'Boa interpretação. A preparar o teu final...':'Resposta registada. A preparar um final alternativo...';document.getElementById('finalScore').textContent=st.score;let finalCorrect=st.correct+(st.storyChoice===1?1:0);document.getElementById('finalQuiz').textContent=finalCorrect+' / 9';if(st.storyChoice===0){document.getElementById('finalChoice').textContent='Sim';document.getElementById('storyEnding').innerHTML='<h2>Final: Leitura Literal</h2><p>Escolheste “Sim”. A tua leitura ficou demasiado limitada: Adamastor não funciona apenas como uma personagem fantástica. Em <em>Os Lusíadas</em>, esta figura liga a imaginação literária aos medos reais da navegação, aos perigos do mar e aos limites que os portugueses tiveram de enfrentar.</p>';}else{document.getElementById('finalChoice').textContent='Não';document.getElementById('storyEnding').innerHTML='<h2>Final: Leitura Simbólica</h2><p>Escolheste “Não”. A tua leitura é mais completa: Adamastor liga Literatura e História, porque transforma os perigos reais da navegação numa figura simbólica. Assim, percebeste que <em>Os Lusíadas</em> não contam apenas uma viagem, mas também os medos, limites e ambições associados aos Descobrimentos.</p>'; }setTimeout(()=>{show('ending')},1100);return}
+if(st.sel===q.c){st.correct++;f.className='feedback ok';f.innerHTML='Resposta correta. '+q.learn;if(p.qs&&st.quizInPhase<p.qs.length-1){setTimeout(()=>{st.quizInPhase++;openQuiz()},1200)}else{setTimeout(()=>{setupPhase()},1200)}}else{f.className='feedback bad';f.innerHTML='Resposta incorreta. Tenta novamente.'}};gameArea.addEventListener('pointerdown',()=>{if(!st.playing||st.paused)return;if(st.wait){st.wait=false;st.spawn=300}st.v=-6.6});document.addEventListener('keydown',e=>{if(!document.getElementById('game').classList.contains('active'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!st.playing||st.paused)return;if(st.wait){st.wait=false;st.spawn=300}st.v=-6.6}});document.getElementById('backGameBtn').onclick=()=>{st.playing=false;cancelAnimationFrame(st.raf);st.paused=false;obsLayer.innerHTML='';show('map')};document.getElementById('pauseBtn').onclick=()=>{st.paused=!st.paused;document.getElementById('pauseBtn').textContent=st.paused?'Retomar':'Pausa'};
+show('menu');
+</script>
+
+</body></html>
